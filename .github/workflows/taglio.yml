@@ -59,8 +59,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view "$ORCA_VERSIONE" --repo SoftFever/OrcaSlicer --json assets --jq '.assets[].name' | tee elenco.txt
-          nome=$(grep -i 'AppImage' elenco.txt | grep -i 'linux' | grep -i 'ubuntu2404' | head -n1 || true)
-          if [ -z "$nome" ]; then nome=$(grep -i 'AppImage' elenco.txt | grep -i 'linux' | head -n1 || true); fi
+          nome=$(grep -i 'AppImage' elenco.txt | grep -i 'linux' | grep -vi 'aarch64\|arm' | grep -i 'ubuntu2404' | head -n1 || true)
+          if [ -z "$nome" ]; then nome=$(grep -i 'AppImage' elenco.txt | grep -i 'linux' | grep -vi 'aarch64\|arm' | head -n1 || true); fi
           if [ -z "$nome" ]; then echo "Non trovo la versione Linux di OrcaSlicer $ORCA_VERSIONE"; exit 1; fi
           echo "Uso: $nome"
           gh release download "$ORCA_VERSIONE" --repo SoftFever/OrcaSlicer --pattern "$nome" --output orca.AppImage
